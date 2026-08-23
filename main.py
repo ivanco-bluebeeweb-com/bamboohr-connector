@@ -1,0 +1,21 @@
+"""Entrypoint for BambooHR Connector validation and runtime registration."""
+import os
+import sys
+
+_EXT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _EXT_DIR not in sys.path:
+    sys.path.insert(0, _EXT_DIR)
+
+for _module in (
+    "app", "schemas", "bamboohr_client", "bamboohr_operations", "handlers",
+    "handlers_timeoff", "handlers_insights", "handlers_api", "panels", "panels_settings",
+):
+    sys.modules.pop(_module, None)
+
+from app import ext, chat  # noqa: E402,F401
+import handlers  # noqa: E402,F401
+import handlers_timeoff  # noqa: E402,F401
+import handlers_insights  # noqa: E402,F401
+import handlers_api  # noqa: E402,F401
+import panels  # noqa: E402,F401
+import panels_settings  # noqa: E402,F401
