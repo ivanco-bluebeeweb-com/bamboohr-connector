@@ -6587,7 +6587,7 @@
       "slot": "left",
       "title": "BambooHR",
       "tree": {},
-      "icon": "\ud83c\udf3f",
+      "icon": "🌿",
       "refresh": "manual",
       "center_overlay": false,
       "default_width": 320,
@@ -6608,7 +6608,7 @@
       "slot": "center",
       "title": "BambooHR",
       "tree": {},
-      "icon": "\ud83c\udf3f",
+      "icon": "🌿",
       "refresh": "manual",
       "center_overlay": true
     },
@@ -6621,5 +6621,56 @@
       "refresh": "manual",
       "center_overlay": false
     }
-  ]
+  ],
+  "pricing": {
+    "model": "per_action",
+    "currency": "tokens",
+    "monthly_price": 0,
+    "free_tools": [
+      "connect_bamboohr",
+      "disconnect_bamboohr",
+      "list_connections"
+    ],
+    "tool_prices": {
+      "adjust_time_off_balance": 16,
+      "approve_time_off_request": 16,
+      "audit_hr_operations": 20,
+      "call_public_api_operation": 16,
+      "cancel_time_off_request": 16,
+      "connect_bamboohr": 0,
+      "create_employee": 16,
+      "create_employee_table_row": 16,
+      "create_time_off_request": 16,
+      "create_webhook": 16,
+      "delete_employee_table_row": 20,
+      "delete_webhook": 20,
+      "deny_time_off_request": 16,
+      "disconnect_bamboohr": 0,
+      "find_employee_data_gaps": 20,
+      "get_company_file": 8,
+      "get_custom_report": 20,
+      "get_dataset_data": 20,
+      "get_employee": 8,
+      "get_employee_table_row": 8,
+      "get_field_options": 8,
+      "get_time_off_balance": 8,
+      "get_webhook": 8,
+      "get_workforce_snapshot": 20,
+      "list_company_file_categories": 8,
+      "list_company_files": 8,
+      "list_connections": 0,
+      "list_employee_table_rows": 8,
+      "list_employees": 8,
+      "list_fields": 8,
+      "list_public_api_operations": 20,
+      "list_time_off_history": 8,
+      "list_time_off_requests": 8,
+      "list_time_off_types": 8,
+      "list_webhook_post_fields": 8,
+      "list_webhooks": 8,
+      "update_employee": 16,
+      "update_employee_table_row": 16
+    },
+    "notes": "Prices follow Docs/PRICING_POLICY.md: local connection management is free; external reads cost 8; standard writes cost 16; consequential HR workflow actions cost 20."
+  }
 }

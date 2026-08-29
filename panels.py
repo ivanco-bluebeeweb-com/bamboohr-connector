@@ -80,6 +80,11 @@ async def bamboohr_main_panel(ctx, **kwargs) -> ui.UINode:
         except bc.ClientFail:
             pass
         children.extend([ui.Divider(), ui.Text("Recent employee roster", variant="subtitle"), _employee_rows(employees)])
+        children.extend([
+            ui.Divider(),
+            ui.Button("View workforce dashboard", variant="primary", size="sm", full_width=True,
+                      icon="Users", on_click=ui.Call("__panel__bamboohr_center")),
+        ])
     children.extend([ui.Divider(), _settings_button()])
     return ui.Stack(direction="v", gap=4, align="stretch", children=children)
 
@@ -98,4 +103,42 @@ async def bamboohr_connect_help(ctx, **kwargs) -> ui.UINode:
 
 @ext.panel("bamboohr_center", slot="center", title="BambooHR", icon="🌿", center_overlay=True)
 async def bamboohr_center_panel(ctx, **kwargs) -> ui.UINode:
-    return ui.Empty(message="Nothing to show here -- this app is managed entirely from the sidebar.", icon="👈")
+    """Post-connect main screen: a workforce snapshot (grouped by
+    department/location/status) plus a pending Time Off review queue."""
+    connections = await h._load_connections(ctx)
+    if not connections:
+        return ui.Empty(message="Connect a BambooHR company from the sidebar to see it here.", icon="🌴")
+
+    import handlers_insights as hi
+    from schemas import WorkforceSnapshotParams, AuditParams
+
+    body: list[ui.UINode] = [ui.Text("Workforce snapshot", variant="subtitle")]
+    snap_result = await hi.get_workforce_snapshot(ctx, WorkforceSnapshotParams())
+    if snap_result.success and snap_result.data and snap_result.data.rows:
+        for row in snap_result.data.rows:
+            counts = (row.data or {}).get("counts", {})
+            emp_count = (row.data or {}).get("employee_count", 0)
+            top = sorted(counts.items(), key=lambda kv: -kv[1])[:6]
+            body.append(ui.KeyValue(
+                columns=2,
+                items=[{"key": k, "value": str(v)} for k, v in top] or [{"key": row.title, "value": "—"}],
+            ))
+            body.append(ui.Text(f"{row.title} · {emp_count} employee(s)", variant="caption"))
+        if snap_result.data.warning:
+            body.append(ui.Alert(title="Note", message=snap_result.data.warning, type="warning"))
+    else:
+        body.append(ui.Text("No workforce data available.", variant="caption"))
+
+    body.append(ui.Divider())
+    body.append(ui.Text("Pending time off requests (review queue)", variant="subtitle"))
+    audit_result = await hi.audit_hr_operations(ctx, AuditParams())
+    if audit_result.success and audit_result.data and audit_result.data.rows:
+        for row in audit_result.data.rows[:20]:
+            body.append(ui.Stack(direction="h", gap=2, align="center", children=[
+                ui.Badge(label="PENDING", color="yellow"),
+                ui.Text(row.title or row.id, variant="caption"),
+            ]))
+    else:
+        body.append(ui.Text("No stale pending requests found.", variant="caption"))
+
+    return ui.Stack(direction="v", gap=3, align="stretch", children=body)
