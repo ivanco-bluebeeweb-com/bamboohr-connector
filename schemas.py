@@ -33,6 +33,8 @@ class ProviderConnection(sdl.Entity):
 
 
 class ConnectionList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connections: list[ProviderConnection] = Field(default_factory=list)
 
 
@@ -44,6 +46,8 @@ class GenericRecord(sdl.Entity):
 
 
 class GenericRecordList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     rows: list[GenericRecord] = Field(default_factory=list)
     total: int = 0
     next_cursor: str = ""
@@ -51,6 +55,7 @@ class GenericRecordList(sdl.Entity):
 
 
 class DeleteResult(sdl.Entity):
+    title: str = ""
     deleted: bool = False
     id: str = ""
 
