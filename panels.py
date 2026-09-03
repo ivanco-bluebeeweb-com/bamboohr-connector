@@ -37,6 +37,9 @@ def _connect_form() -> ui.UINode:
     return ui.Stack(direction="v", gap=3, align="stretch", children=[
         ui.Button("How do I set this up?", variant="ghost", size="sm", icon="HelpCircle",
                   on_click=ui.Call("__panel__bamboohr_connect_help")),
+        ui.Button("Log in with BambooHR (OAuth 2.0 / SSO)", variant="primary", size="sm", full_width=True, icon="login"),
+        ui.Divider(),
+        ui.Text("Or connect via API Key & Subdomain", variant="caption"),
         ui.Form(action="connect_bamboohr", submit_label="Verify and connect", children=[
             ui.Stack(direction="v", gap=1, align="stretch", children=[
                 ui.Text("Company subdomain", variant="caption"),
