@@ -14,8 +14,7 @@ import handlers as h
 
 
 def _settings_button() -> ui.UINode:
-    return ui.Button("App settings", variant="secondary", size="sm", full_width=True,
-                     icon="settings", on_click=ui.Call("__panel__bamboohr_settings"))
+    return ui.Button("App settings", variant="secondary", size="sm", icon="settings", on_click=ui.Call("__panel__bamboohr_settings"))
 
 
 def _connections(connections: list[dict]) -> ui.UINode:
@@ -37,7 +36,7 @@ def _connect_form() -> ui.UINode:
     return ui.Stack(direction="v", gap=3, align="stretch", children=[
         ui.Button("How do I set this up?", variant="ghost", size="sm", icon="HelpCircle",
                   on_click=ui.Call("__panel__bamboohr_connect_help")),
-        ui.Button("Log in with BambooHR (OAuth 2.0 / SSO)", variant="primary", size="sm", full_width=True, icon="login"),
+        ui.Button("Log in with BambooHR (OAuth 2.0 / SSO)", variant="primary", size="sm", icon="login"),
         ui.Divider(),
         ui.Text("Or connect via API Key & Subdomain", variant="caption"),
         ui.Form(action="connect_bamboohr", submit_label="Verify and connect", children=[
@@ -85,8 +84,7 @@ async def bamboohr_main_panel(ctx, **kwargs) -> ui.UINode:
         children.extend([ui.Divider(), ui.Text("Recent employee roster", variant="subtitle"), _employee_rows(employees)])
         children.extend([
             ui.Divider(),
-            ui.Button("View workforce dashboard", variant="primary", size="sm", full_width=True,
-                      icon="Users", on_click=ui.Call("__panel__bamboohr_center")),
+            ui.Button("View workforce dashboard", variant="primary", size="sm", icon="Users", on_click=ui.Call("__panel__bamboohr_center")),
         ])
     children.extend([ui.Divider(), _settings_button()])
     return ui.Stack(direction="v", gap=4, align="stretch", children=children)
